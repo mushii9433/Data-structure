@@ -1,0 +1,134 @@
+package queue;
+
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class RestaurantOrderSystem {
+    static class Order {
+        int id;
+        String customer;
+        String food;
+        double price;
+
+        Order(int id, String customer, String food, double price) {
+            this.id = id;
+            this.customer = customer;
+            this.food = food;
+            this.price = price;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Queue<Order> orders = new LinkedList<>();
+
+        orders.add(new Order(101, "Ahmed", "Rice", 5.00));
+        orders.add(new Order(102, "Amina", "Pizza", 8.00));
+        orders.add(new Order(103, "Ali", "Pasta", 6.00));
+
+        int nextId = 104;
+
+        while (true) {
+            System.out.println("\n1. Add Order");
+            System.out.println("2. Search Order");
+            System.out.println("3. Display All");
+            System.out.println("4. Display First");
+            System.out.println("5. Display Last");
+            System.out.println("6. Process First");
+            System.out.println("7. Count Pending");
+            System.out.println("8. Clear All");
+            System.out.println("9. Exit");
+            System.out.print("Choice: ");
+
+            int ch;
+            try {
+                ch = Integer.parseInt(sc.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Enter a number 1-9");
+                continue;
+            }
+
+            if (ch == 1) {
+                System.out.print("Customer: ");
+                String cust = sc.nextLine();
+                System.out.print("Food: ");
+                String food = sc.nextLine();
+                System.out.print("Price: ");
+                double price;
+                try {
+                    price = Double.parseDouble(sc.nextLine().trim());
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid price");
+                    continue;
+                }
+                orders.add(new Order(nextId++, cust, food, price));
+                System.out.println("Added");
+            } else if (ch == 2) {
+                System.out.print("ID: ");
+                int id;
+                try {
+                    id = Integer.parseInt(sc.nextLine().trim());
+                } catch (NumberFormatException e) {
+                    System.out.println("Invalid ID");
+                    continue;
+                }
+                boolean found = false;
+                for (Order o : orders) {
+                    if (o.id == id) {
+                        System.out.println("Found: #" + o.id + " | " + o.customer + " | " + o.food + " | $" + o.price);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    System.out.println("Not found");
+                }
+            } else if (ch == 3) {
+                if (orders.isEmpty()) {
+                    System.out.println("No orders");
+                } else {
+                    for (Order o : orders) {
+                        System.out.println("#" + o.id + " | " + o.customer + " | " + o.food + " | $" + o.price);
+                    }
+                }
+            } else if (ch == 4) {
+                Order first = orders.peek();
+                if (first == null) {
+                    System.out.println("Empty");
+                } else {
+                    System.out.println("First: #" + first.id + " - " + first.customer + " (" + first.food + ")");
+                }
+            } else if (ch == 5) {
+                if (orders.isEmpty()) {
+                    System.out.println("Empty");
+                } else {
+                    Order last = null;
+                    for (Order o : orders) {
+                        last = o;
+                    }
+                    System.out.println("Last: #" + last.id + " - " + last.customer + " (" + last.food + ")");
+                }
+            } else if (ch == 6) {
+                Order done = orders.poll();
+                if (done == null) {
+                    System.out.println("No orders");
+                } else {
+                    System.out.println("Processing #" + done.id + " - " + done.customer + " (" + done.food + ")");
+                }
+            } else if (ch == 7) {
+                System.out.println("Pending: " + orders.size());
+            } else if (ch == 8) {
+                orders.clear();
+                System.out.println("Cleared");
+            } else if (ch == 9) {
+                break;
+            } else {
+                System.out.println("Invalid");
+            }
+        }
+
+        sc.close();
+    }
+
+}
